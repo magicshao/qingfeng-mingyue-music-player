@@ -137,8 +137,20 @@ export async function pickFiles(): Promise<string[]> {
   return Array.isArray(picked) ? picked : []
 }
 
-/** 转换工具用的文件选择：可选的音频格式 */
+/** 转换工具用的文件选择：可选的音频格式，外加当前构建额外支持的容器（公开构建为空） */
+let extraExtsCache: string[] | null = null
+async function extraInputExts(): Promise<string[]> {
+  if (extraExtsCache) return extraExtsCache
+  try {
+    extraExtsCache = await invoke<string[]>('extra_input_exts')
+  } catch {
+    extraExtsCache = []
+  }
+  return extraExtsCache
+}
+
 export async function pickConvertSources(): Promise<string[]> {
+  const extra = await extraInputExts()
   const picked = await open({
     directory: false,
     multiple: true,
@@ -146,7 +158,7 @@ export async function pickConvertSources(): Promise<string[]> {
     filters: [
       {
         name: '音频',
-        extensions: ['mp3', 'flac', 'wav', 'ape', 'aif', 'aiff', 'm4a', 'ogg', 'wma', 'dsf', 'dff'],
+        extensions: ['mp3', 'flac', 'wav', 'ape', 'aif', 'aiff', 'm4a', 'ogg', 'wma', 'dsf', 'dff', ...extra],
       },
     ],
   })

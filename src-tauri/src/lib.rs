@@ -782,6 +782,20 @@ fn path_is_remote(path: String) -> bool {
     warm::is_remote(&path)
 }
 
+/// 当前构建额外接受的容器扩展名：公开构建为空，自用构建带上加密容器。
+/// 界面据此放宽文件选择框——同一个前端包，靠后端告诉它这次能选什么。
+#[tauri::command]
+fn extra_input_exts() -> Vec<String> {
+    #[cfg(feature = "ncm")]
+    {
+        vec!["ncm".to_string()]
+    }
+    #[cfg(not(feature = "ncm"))]
+    {
+        Vec::new()
+    }
+}
+
 // ---------- 规格自检：容器规格 + 高频上界 + 全曲频谱图 ----------
 
 /// 只认标准音频文件：加密容器不在这一步解，得先由私有模块倒出来再交给它
@@ -984,6 +998,7 @@ pub fn run() {
             undo_last,
             cache_info,
             path_is_remote,
+            extra_input_exts,
             inspect_audio,
             inspect_clear_cache,
             inspect_export_spectrum,
