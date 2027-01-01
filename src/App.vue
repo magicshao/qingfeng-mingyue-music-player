@@ -368,6 +368,8 @@ const lyricBox = ref<HTMLElement | null>(null)
 const lyricsLoading = ref(false)
 const lyricsFrom = ref('')
 const coverFrom = ref('')
+// 封面来自文件本身（内嵌图 / 同目录图）还是刮来的：只有后者在关开关、清缓存时要让位
+const isLocalCover = (from: string) => from === 'embed' || from === 'folder'
 // 在线取词开关，默认开；关掉后只认本地内嵌与 .lrc
 const onlineLyricsOn = ref(localStorage.getItem('lyricsOnline') !== 'off')
 // 联网补封面：和在线取词分开开合，默认开
@@ -456,7 +458,8 @@ function toggleOnlineCover() {
   onlineCoverOn.value = !onlineCoverOn.value
   localStorage.setItem('coverOnline', onlineCoverOn.value ? 'on' : 'off')
   if (onlineCoverOn.value) void loadOnlineCover()
-  else if (coverFrom.value === 'netease' || coverFrom.value === 'caa' || coverFrom.value === 'cache') {
+  // 只有刮来的图才让位；内嵌封面和同目录图（embed / folder）不动
+  else if (coverFrom.value !== '' && !isLocalCover(coverFrom.value)) {
     currentCover.value = null
     coverFrom.value = ''
   }
@@ -476,7 +479,7 @@ async function clearCoverCache() {
     const n = await clearCoverCacheApi()
     coverAsked.clear()
     scanStatus.value = `已清掉 ${n} 个封面缓存文件`
-    if (coverFrom.value === 'cache' || coverFrom.value === 'netease' || coverFrom.value === 'caa') {
+    if (coverFrom.value !== '' && !isLocalCover(coverFrom.value)) {
       currentCover.value = null
       coverFrom.value = ''
       void loadOnlineCover()
