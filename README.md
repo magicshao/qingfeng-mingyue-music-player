@@ -71,7 +71,35 @@ npm run tauri:build # 出 MSI（出安装包必须走 tauri CLI；直接 cargo b
 npm run build       # 类型检查 + 前端构建
 ```
 
-后端命令行入口（校准与批量建档用）：`qingfeng-mingyue.exe --inspect <文件>`、`--inspect-all <目录>`、`--inspect-txt <文件> <out.txt>`、`--sweep <目录>`。
+`src-tauri/ffmpeg/ffmpeg.exe` 不入仓（体积太大）。clone 之后要自备一份 LGPL 构建放进去——解码、转码、频谱图、CD 抓轨都靠它，缺了程序起不来。
+
+推送与 PR 都会跑 CI（`.github/workflows/ci.yml`）：`vue-tsc --noEmit` 类型检查、前端构建、`cargo build`、`cargo test --lib`，都在 windows-latest 上，公开构建不带私有特性。
+
+### 命令行入口
+
+带参数运行走命令行，结果以 JSON 打到标准输出；不带参数才开界面。`--help` 能打出完整清单：
+
+```powershell
+cargo run --manifest-path src-tauri/Cargo.toml -- --help
+```
+
+| 参数 | 作用 |
+| --- | --- |
+| `--inspect <文件>` | 单曲规格自检：格式、采样率、位深、内容上限，以及 22kHz 以上还有没有东西 |
+| `--inspect-txt <文件> <输出>` | 同上，把测量数据写成 txt |
+| `--inspect-all <目录>` | 目录内逐首自检，输出 JSON 列表 |
+| `--sweep <目录>` | 曲库分堆：把容器装得下 48kHz 以上的文件分成「真有料 / CD 升采样」 |
+| `--spectrum <文件> [秒]` | 文本频谱（谱线数据，不是图） |
+| `--scan <目录>` | 扫描目录，返回识别到的曲目 |
+| `--import <文件…>` | 把文件写进曲库索引 |
+| `--play <文件> [秒] [起点ms]` | 无界面解码播放若干秒，回报实际播出情况 |
+| `--assets <文件>` | 取这首歌的歌词与封面（本地没有就现取） |
+| `--lyrics <歌名> <歌手> [时长ms]` | 查歌词 |
+| `--cover <歌名> <歌手> [专辑]` | 查封面 |
+| `--audio-info` | 音频输出设备信息 |
+| `--help` / `--version` | 用法 / 版本号 |
+
+这些入口是给校准和批量建档用的，**release 构建看不到输出**（`windows_subsystem = "windows"`，没有控制台），请在 debug 构建上跑。认不出的参数会打印用法并以 2 退出，不会静悄悄开界面。
 
 ## 第三方组件
 
