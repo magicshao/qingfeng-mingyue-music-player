@@ -31,12 +31,12 @@ encoding_rs = "0.8"
 ureq = { version = "2", features = ["gzip"] }
 spectrum-analyzer = "1.6.0"
 biquad = "0.6.0"
-# 仅 NCM 私有模块用：容器里那两把 AES-128 钥匙
+# 仅私有模块用：容器解密的那两把 AES 钥匙，公开构建不编译
 aes = { version = "0.8", optional = true }
 base64 = { version = "0.22", optional = true }
 
 [features]
 default = []
-# 私有（网易云）回落源：仅本机自用，源码不进公开仓库、不进发行构建
+# 私有回落源：仅本机自用，源码不进公开仓库、不进发行构建
 online-lyrics = []
 ncm = ["dep:aes", "dep:base64"]

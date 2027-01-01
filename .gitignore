@@ -10,14 +10,15 @@ src-tauri/gen/schemas/
 .vscode/*
 !.vscode/extensions.json
 
-# 私有模块：网易云专有格式解码，不进公开仓库、不参与 release 构建
+# 私有模块：本机自用，不进公开仓库、不参与发行构建。
+# 具体实现与备份位置记在本机 NOTES.md，那个文件同样不入仓。
 private/
 .cache/
-
-# 私有回落源：网易云搜索 / 歌词 / 封面，源码只在本地（备份见 E:\dev\music-player-private\online-lyrics）
 src-tauri/src/online_lyrics.rs
-# NCM 私有解码模块：源码只在本地（备份见 E:\dev\music-player-private\ncm）
 src-tauri/src/ncm.rs
+
+# 本机笔记：私有模块与数据源说明、备份路径，只在本地
+NOTES.md
 
 # 素材与样本：音频、校验档案一律留在本地盘，不进仓库
 *.ncm

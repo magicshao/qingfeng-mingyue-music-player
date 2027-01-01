@@ -40,7 +40,7 @@ pub fn agent() -> ureq::Agent {
 }
 
 /// 取一份 JSON；referer 仅图床 / 私有接口需要，开放源传 None。
-/// 405 是网易的"操作频繁"码，退避后重试；其它源不会出现，逻辑空转无害。
+/// 405 是私有回落源的"操作频繁"码，退避后重试；其它源不会出现，逻辑空转无害。
 pub fn get_json(agent: &ureq::Agent, url: &str, referer: Option<&str>) -> Option<Value> {
     for attempt in 0..3 {
         throttle();
