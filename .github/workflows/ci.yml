@@ -32,6 +32,14 @@ jobs:
       - name: 构建前端（后端编译要读 dist/）
         run: npx vite build
 
+      - name: 放 FFmpeg 占位文件
+        shell: pwsh
+        run: |
+          # 编译期 build 脚本会校验 bundle.resources 里的 ffmpeg.exe 是否在位；
+          # CI 只编译不打包，放个空文件占位即可，运行真解码才需要真的 FFmpeg。
+          New-Item -ItemType Directory -Force -Path src-tauri/ffmpeg | Out-Null
+          Set-Content -Path src-tauri/ffmpeg/ffmpeg.exe -Value "" -NoNewline
+
       - uses: dtolnay/rust-toolchain@stable
 
       - uses: Swatinem/rust-cache@v2

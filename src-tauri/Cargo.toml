@@ -29,7 +29,8 @@ encoding_rs = "0.8"
 # 在线刮削（开放源 LRCLIB / MusicBrainz）默认编译，用 Windows 自带 schannel，
 # 不引入 rustls/ring，避免额外的 C 工具链依赖
 ureq = { version = "2", features = ["gzip"] }
-spectrum-analyzer = "1.6.0"
+# 频谱分析（后端 FFT）：声明与实际解析版本对齐，Cargo.lock 里是 1.9.0
+spectrum-analyzer = "1.9"
 biquad = "0.6.0"
 # 仅私有模块用：容器解密的那两把 AES 钥匙，公开构建不编译
 aes = { version = "0.8", optional = true }
