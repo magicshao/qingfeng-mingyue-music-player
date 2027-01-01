@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: 类型检查 / 前端构建 / 后端编译
+    runs-on: windows-latest
+    env:
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: 装前端依赖
+        run: npm ci
+
+      - name: TypeScript 类型检查
+        run: npx vue-tsc --noEmit
+
+      - name: 构建前端（后端编译要读 dist/）
+        run: npx vite build
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: 编译后端（公开构建，不带私有特性）
+        run: cargo build --locked --manifest-path src-tauri/Cargo.toml
+
+      - name: 单元测试
+        run: cargo test --locked --manifest-path src-tauri/Cargo.toml --lib
