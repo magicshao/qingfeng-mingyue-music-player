@@ -75,6 +75,8 @@ npm run build       # 类型检查 + 前端构建
 
 推送与 PR 都会跑 CI（`.github/workflows/ci.yml`）：`vue-tsc --noEmit` 类型检查、前端构建、`cargo build`、`cargo test --lib`，都在 windows-latest 上，公开构建不带私有特性。
 
+改代码前建议先读 [`docs/key-paths.md`](docs/key-paths.md)：播放链路的错误收敛、只删索引不碰文件的约束、自检判据的来历与红线。那三处坏掉的时候不会报错。
+
 ### 命令行入口
 
 带参数运行走命令行，结果以 JSON 打到标准输出；不带参数才开界面。`--help` 能打出完整清单：
