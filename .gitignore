@@ -1,0 +1,31 @@
+node_modules/
+dist/
+dist-installer/
+*.local
+*.log
+.DS_Store
+src-tauri/target/
+src-tauri/ffmpeg/
+src-tauri/gen/schemas/
+.vscode/*
+!.vscode/extensions.json
+
+# 私有模块：网易云专有格式解码，不进公开仓库、不参与 release 构建
+private/
+.cache/
+
+# 私有回落源：网易云搜索 / 歌词 / 封面，源码只在本地（备份见 E:\dev\music-player-private\online-lyrics）
+src-tauri/src/online_lyrics.rs
+# NCM 私有解码模块：源码只在本地（备份见 E:\dev\music-player-private\ncm）
+src-tauri/src/ncm.rs
+
+# 素材与样本：音频、校验档案一律留在本地盘，不进仓库
+*.ncm
+*.wav
+*.flac
+*.ape
+*.aif
+*.aiff
+*.dsf
+*.dff
+*.wv

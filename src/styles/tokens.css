@@ -1,0 +1,238 @@
+/* 主题 = 明暗模式（data-theme）× 配色（data-palette 1..5），两套各 5 款，共 10 款。
+   壁纸的四个色团和底色也走变量，换配色时壁纸跟着换，不然面板和背景会打架。 */
+
+/* 实拍壁纸压在面板下面时盖的那层薄纱：浅色偏米白、深色偏黑，只压一点点，别把画面糊没了 */
+[data-theme='light'] {
+  --wall-veil: linear-gradient(150deg, rgba(244, 241, 234, 0.42), rgba(244, 241, 234, 0.24) 50%, rgba(238, 233, 222, 0.4));
+}
+[data-theme='dark'] {
+  --wall-veil: linear-gradient(150deg, rgba(8, 8, 8, 0.46), rgba(8, 8, 8, 0.3) 50%, rgba(8, 8, 8, 0.5));
+}
+
+/* ---------- 浅色 5 款 ---------- */
+
+/* 1 纸墨：原色，米白纸面 + 近黑的强调色 */
+[data-theme='light'][data-palette='1'] {
+  --bg: #f4f1ea;
+  --panel: rgba(252, 251, 248, 0.86);
+  --panel-solid: #fbfaf7;
+  --line: #d8d3c8;
+  --text: #20201d;
+  --text-dim: #77736a;
+  --accent: #1f1f1c;
+  --shadow: 0 8px 32px rgba(32, 32, 29, 0.08);
+  --wall-1: rgba(255, 183, 142, 0.95);
+  --wall-2: rgba(140, 176, 235, 0.92);
+  --wall-3: rgba(238, 152, 162, 0.9);
+  --wall-4: rgba(128, 190, 160, 0.9);
+  --wall-base: linear-gradient(140deg, #efe3d0 0%, #e2ddcd 42%, #d6d3c6 100%);
+  color-scheme: light;
+}
+
+/* 2 青瓷：冷一点的灰绿，强调色取深松绿 */
+[data-theme='light'][data-palette='2'] {
+  --bg: #eef2ee;
+  --panel: rgba(249, 252, 249, 0.86);
+  --panel-solid: #f8fbf8;
+  --line: #cdd9d1;
+  --text: #1c2420;
+  --text-dim: #6e7a73;
+  --accent: #2f4d40;
+  --shadow: 0 8px 32px rgba(28, 36, 32, 0.08);
+  --wall-1: rgba(168, 206, 184, 0.92);
+  --wall-2: rgba(146, 184, 208, 0.9);
+  --wall-3: rgba(196, 214, 168, 0.9);
+  --wall-4: rgba(132, 176, 168, 0.92);
+  --wall-base: linear-gradient(140deg, #e7f0e8 0%, #e0eae4 45%, #d6e2dc 100%);
+  color-scheme: light;
+}
+
+/* 3 晨雾：浅蓝灰，强调色取靛蓝 */
+[data-theme='light'][data-palette='3'] {
+  --bg: #eef1f6;
+  --panel: rgba(250, 252, 255, 0.86);
+  --panel-solid: #f9fbfd;
+  --line: #d2dae4;
+  --text: #1b212b;
+  --text-dim: #6c7481;
+  --accent: #2c4568;
+  --shadow: 0 8px 32px rgba(27, 33, 43, 0.08);
+  --wall-1: rgba(160, 186, 226, 0.92);
+  --wall-2: rgba(186, 168, 220, 0.9);
+  --wall-3: rgba(150, 196, 218, 0.9);
+  --wall-4: rgba(178, 198, 232, 0.9);
+  --wall-base: linear-gradient(140deg, #e8edf6 0%, #e2e8f2 45%, #d8dfeb 100%);
+  color-scheme: light;
+}
+
+/* 4 暖砂：杏米色，强调色取赭棕 */
+[data-theme='light'][data-palette='4'] {
+  --bg: #f6efe4;
+  --panel: rgba(253, 249, 242, 0.86);
+  --panel-solid: #fdf9f2;
+  --line: #e2d6c4;
+  --text: #2a231b;
+  --text-dim: #7d6f5e;
+  --accent: #6d4a2a;
+  --shadow: 0 8px 32px rgba(42, 35, 27, 0.08);
+  --wall-1: rgba(240, 196, 150, 0.95);
+  --wall-2: rgba(224, 178, 158, 0.92);
+  --wall-3: rgba(236, 210, 170, 0.9);
+  --wall-4: rgba(214, 186, 148, 0.9);
+  --wall-base: linear-gradient(140deg, #f2e6d4 0%, #ecdfcc 45%, #e4d7c2 100%);
+  color-scheme: light;
+}
+
+/* 5 苔原：灰绿米，强调色取橄榄绿 */
+[data-theme='light'][data-palette='5'] {
+  --bg: #f0f2e9;
+  --panel: rgba(251, 252, 245, 0.86);
+  --panel-solid: #fafbf4;
+  --line: #d9ddcd;
+  --text: #1e241c;
+  --text-dim: #71786a;
+  --accent: #3f5230;
+  --shadow: 0 8px 32px rgba(30, 36, 28, 0.08);
+  --wall-1: rgba(198, 210, 158, 0.92);
+  --wall-2: rgba(178, 202, 172, 0.9);
+  --wall-3: rgba(222, 216, 168, 0.9);
+  --wall-4: rgba(168, 194, 158, 0.9);
+  --wall-base: linear-gradient(140deg, #eaeee0 0%, #e4e9d9 45%, #dbe2cf 100%);
+  color-scheme: light;
+}
+
+/* ---------- 深色 5 款 ---------- */
+
+/* 1 墨夜：原色，暖黑 + 米白强调 */
+[data-theme='dark'][data-palette='1'] {
+  --bg: #141412;
+  --panel: rgba(26, 26, 24, 0.86);
+  --panel-solid: #1c1c1a;
+  --line: #33322d;
+  --text: #edeae3;
+  --text-dim: #a8a39a;
+  --accent: #e9e5da;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --wall-1: rgba(172, 104, 64, 0.92);
+  --wall-2: rgba(62, 90, 150, 0.92);
+  --wall-3: rgba(158, 74, 82, 0.9);
+  --wall-4: rgba(56, 116, 100, 0.88);
+  --wall-base: linear-gradient(140deg, #2c241c 0%, #241e19 45%, #1e1a17 100%);
+  color-scheme: dark;
+}
+
+/* 2 深蓝：冷黑 + 淡蓝强调 */
+[data-theme='dark'][data-palette='2'] {
+  --bg: #0e131b;
+  --panel: rgba(20, 26, 36, 0.86);
+  --panel-solid: #161c26;
+  --line: #27303d;
+  --text: #e4e9f2;
+  --text-dim: #96a1b2;
+  --accent: #cfe0f5;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --wall-1: rgba(48, 74, 120, 0.92);
+  --wall-2: rgba(40, 96, 130, 0.9);
+  --wall-3: rgba(58, 66, 120, 0.9);
+  --wall-4: rgba(34, 86, 106, 0.88);
+  --wall-base: linear-gradient(140deg, #131a24 0%, #111823 45%, #0e141d 100%);
+  color-scheme: dark;
+}
+
+/* 3 茶褐：暖棕黑 + 米黄强调 */
+[data-theme='dark'][data-palette='3'] {
+  --bg: #16120e;
+  --panel: rgba(30, 25, 20, 0.86);
+  --panel-solid: #201a15;
+  --line: #3a322a;
+  --text: #efe6db;
+  --text-dim: #b0a294;
+  --accent: #f0dcc4;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --wall-1: rgba(150, 96, 58, 0.92);
+  --wall-2: rgba(120, 82, 60, 0.9);
+  --wall-3: rgba(160, 106, 74, 0.9);
+  --wall-4: rgba(96, 76, 56, 0.88);
+  --wall-base: linear-gradient(140deg, #241b14 0%, #1d1611 45%, #181310 100%);
+  color-scheme: dark;
+}
+
+/* 4 松林：墨绿黑 + 淡绿强调 */
+[data-theme='dark'][data-palette='4'] {
+  --bg: #0f1512;
+  --panel: rgba(20, 28, 24, 0.86);
+  --panel-solid: #151d18;
+  --line: #28332c;
+  --text: #e2ece4;
+  --text-dim: #98a89e;
+  --accent: #cfe6d6;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --wall-1: rgba(52, 96, 74, 0.92);
+  --wall-2: rgba(44, 82, 90, 0.9);
+  --wall-3: rgba(64, 100, 66, 0.9);
+  --wall-4: rgba(38, 78, 66, 0.88);
+  --wall-base: linear-gradient(140deg, #141d18 0%, #111a15 45%, #0d1410 100%);
+  color-scheme: dark;
+}
+
+/* 5 紫黛：紫黑 + 淡紫强调 */
+[data-theme='dark'][data-palette='5'] {
+  --bg: #131017;
+  --panel: rgba(27, 22, 33, 0.86);
+  --panel-solid: #1d1824;
+  --line: #322c3a;
+  --text: #ece6f2;
+  --text-dim: #a89bb2;
+  --accent: #e6d8f2;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --wall-1: rgba(96, 66, 130, 0.92);
+  --wall-2: rgba(72, 62, 124, 0.9);
+  --wall-3: rgba(112, 62, 104, 0.9);
+  --wall-4: rgba(64, 58, 106, 0.88);
+  --wall-base: linear-gradient(140deg, #1b1622 0%, #17121d 45%, #120f18 100%);
+  color-scheme: dark;
+}
+
+:root {
+  /* 顶栏行高就取胶囊本身的高度，上下各留一条 --gap，和面板之间等宽 */
+  --top-bar-h: 42px;
+  --nav-w: 220px;
+  --drawer-w: 320px;
+  --player-h: 88px;
+  /* 唯一的缝宽：面板之间、顶栏上下、底栏上下都用它，保证视觉统一 */
+  --gap: 12px;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --blur: 24px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  /* 兜底：data-palette 还没写上时按第 1 款走，避免出现没有颜色的空白 */
+  --bg: #f4f1ea;
+  --panel: rgba(252, 251, 248, 0.86);
+  --panel-solid: #fbfaf7;
+  --line: #d8d3c8;
+  --text: #20201d;
+  --text-dim: #77736a;
+  --accent: #1f1f1c;
+  --shadow: 0 8px 32px rgba(32, 32, 29, 0.08);
+  --wall-1: rgba(255, 183, 142, 0.95);
+  --wall-2: rgba(140, 176, 235, 0.92);
+  --wall-3: rgba(238, 152, 162, 0.9);
+  --wall-4: rgba(128, 190, 160, 0.9);
+  --wall-base: linear-gradient(140deg, #efe3d0 0%, #e2ddcd 42%, #d6d3c6 100%);
+  color-scheme: light;
+}
+
+/* 背景明暗三档：面板拿每套配色的 --panel-solid 配不同不透明度，壁纸同步调亮度，
+   保证缝里的壁纸始终比面板沉一层。跟主题、配色都不绑定，两套明暗里通用。 */
+html[data-bg='light'][data-theme] {
+  --panel: color-mix(in srgb, var(--panel-solid) 79%, transparent);
+  --wall-bright: 1.07;
+}
+html[data-bg='mid'][data-theme] {
+  --panel: color-mix(in srgb, var(--panel-solid) 86%, transparent);
+  --wall-bright: 1;
+}
+html[data-bg='dark'][data-theme] {
+  --panel: color-mix(in srgb, var(--panel-solid) 94%, transparent);
+  --wall-bright: 0.84;
+}

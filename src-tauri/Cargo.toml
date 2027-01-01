@@ -1,0 +1,42 @@
+[package]
+name = "qingfeng-mingyue"
+version = "0.1.0"
+description = "清风明月音乐播放器"
+authors = ["綤翞"]
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "qingfeng_mingyue_lib"
+# 桌面端只需要 rlib；cdylib 是移动端用的，MinGW 下会让 ld 因导出符号过多（export ordinal too large）失败
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+walkdir = "2"
+rayon = "1"
+lofty = "0.22"
+cpal = "0.15"
+ringbuf = "0.4"
+encoding_rs = "0.8"
+# 在线刮削（开放源 LRCLIB / MusicBrainz）默认编译，用 Windows 自带 schannel，
+# 不引入 rustls/ring，避免额外的 C 工具链依赖
+ureq = { version = "2", features = ["gzip"] }
+spectrum-analyzer = "1.6.0"
+biquad = "0.6.0"
+# 仅 NCM 私有模块用：容器里那两把 AES-128 钥匙
+aes = { version = "0.8", optional = true }
+base64 = { version = "0.22", optional = true }
+
+[features]
+default = []
+# 私有（网易云）回落源：仅本机自用，源码不进公开仓库、不进发行构建
+online-lyrics = []
+ncm = ["dep:aes", "dep:base64"]
